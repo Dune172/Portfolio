@@ -43,6 +43,7 @@ export async function generateMetadata({
       title: cs.title,
       description: cs.description,
       type: "article",
+      images: "/opengraph-image",
       publishedTime: cs.publishedAt,
     },
   };
@@ -168,7 +169,7 @@ export default async function CaseStudyPage({
 
           <Reveal>
             <div className="flex gap-4">
-              <Button href="/experience" variant="secondary">
+              <Button href="/experience#work" variant="secondary">
                 All Case Studies
               </Button>
               <Button href="/contact">Get In Touch</Button>

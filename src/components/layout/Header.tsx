@@ -20,7 +20,7 @@ export function Header() {
           >
             Andrew Swan
           </span>
-          <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-stone-400 lg:inline">
+          <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-stone-600 lg:inline">
             {SITE.tagline}
           </span>
         </Link>
@@ -39,7 +39,7 @@ export function Header() {
                   "relative px-2.5 py-1.5 text-[12px] font-medium uppercase tracking-wide transition-colors",
                   isActive
                     ? "text-cobalt"
-                    : "text-stone-500 hover:text-ink"
+                    : "text-stone-600 hover:text-ink"
                 )}
               >
                 {item.label}
@@ -109,7 +109,7 @@ export function Header() {
               href={item.href}
               className={cn(
                 "block py-3 text-sm font-medium uppercase tracking-wide transition-colors",
-                pathname === item.href ? "text-cobalt" : "text-stone-500"
+                pathname === item.href ? "text-cobalt" : "text-stone-600"
               )}
               onClick={() => setMobileOpen(false)}
             >

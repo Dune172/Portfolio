@@ -122,7 +122,7 @@ export default function ProjectsPage() {
         </div>
 
         <div className="mx-auto mt-4 flex max-w-4xl gap-4">
-          <Button href="/experience" variant="secondary">
+          <Button href="/experience#work" variant="secondary">
             Work Case Studies
           </Button>
           <Button href="/contact">Get In Touch</Button>

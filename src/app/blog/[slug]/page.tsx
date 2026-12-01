@@ -38,6 +38,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.description,
       type: "article",
+      images: "/opengraph-image",
       publishedTime: post.publishedAt,
     },
   };

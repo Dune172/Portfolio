@@ -25,7 +25,7 @@ export const storylinePipeline: CaseStudy = {
       { value: "5 steps", label: "Storyboard to timed course" },
     ],
     narrative:
-      "A 25-slide test course built end to end, from Word storyboard to slides with text, notes and captioned AI narration, with a person approving the cleanup report up front instead of doing the build by hand.Profiling then showed the slow part wasn't fixed waits but UI Automation searches: replacing pywinauto's walk-and-filter lookups with native UIA conditions cut individual lookups from as much as 1.3 seconds to about 0.1, per-slide build time from 27.6 to 13.6 seconds, and the per-slide narration UI work from 88 seconds to 28–41.",
+      "A 25-slide test course built end to end, from Word storyboard to slides with text, notes and captioned AI narration, with a person approving the cleanup report up front instead of doing the build by hand. Profiling then showed the slow part wasn't fixed waits but UI Automation searches: replacing pywinauto's walk-and-filter lookups with native UIA conditions cut individual lookups from as much as 1.3 seconds to about 0.1, per-slide build time from 27.6 to 13.6 seconds, and the per-slide narration UI work from 88 seconds to 28–41.",
   },
   reflection:
     "Automating a desktop app that doesn't want to be automated is mostly about honesty: every action proves it worked or stops and says so. The other lesson was to measure before optimizing. My instinct was to shorten the sleeps; the profiler showed the sleeps barely mattered and the searches were nearly everything. The same holds for process work generally: time where the minutes actually go before you redesign the step you assume is slow.",

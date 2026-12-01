@@ -62,7 +62,7 @@ export const LEADERSHIP: LeadershipItem[] = [
       "I don’t have direct reports at Colibri. I’m the person teams come to for AI integration and technical questions, and the changes I lead get adopted because people trust the tools and the plan.",
     points: [
       "Led the AI copilot rollout across Design, QA and Data: mapped each team’s workflow, built the tools, trained 60–80 people and aligned the managers",
-      "Developed and delivered the training that made WCAG 2.1 AAA accessibility part of design across 45+ courses",
+      "Developed and delivered the training that made WCAG 2.1 AAA criteria part of design across 45+ courses",
       "Built TAGFORCE and supported its adoption across multiple teams",
     ],
   },
