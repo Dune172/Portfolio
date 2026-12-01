@@ -1,9 +1,9 @@
 export const SITE = {
   name: "Andrew Swan",
-  tagline: "AI Enablement & Learning Ops",
-  title: "Andrew Swan — AI Enablement & Learning Operations",
+  tagline: "AI Product Education",
+  title: "Andrew Swan — AI Product Education",
   description:
-    "AI enablement and learning operations lead. I map how teams actually work, automate the mechanical parts with AI and custom tooling, and design the training that makes adoption stick: 60% faster course production, $200K+ in annual savings, and LLM copilots rolled out across three teams.",
+    "I build AI tools and teach people to use them: a course that runs inside Claude, LLM copilots rolled out to three teams with 60–80 people trained, and a production platform that cut course build time 60%.",
   url: "https://andrewmswan.com",
   email: "andrewmswan@gmail.com",
   linkedin: "https://www.linkedin.com/in/andrew-swan-ab6265104/",
@@ -20,15 +20,17 @@ export const NAV_ITEMS = [
 
 export const SKILLS = {
   ai: {
-    title: "AI Enablement & Automation",
+    title: "AI Products & Enablement",
     description:
       "Finding the mechanical work in a workflow, automating it with guardrails people can see, and getting teams to keep using it.",
     items: [
+      "MCP Servers & MCP Apps",
+      "Claude (Anthropic SDK)",
+      "Rubric-Based AI Grading",
       "AI Process Optimization",
       "Workflow Mapping",
       "LLM Integration",
       "Custom Copilot Architecture",
-      "RAG (Retrieval-Augmented Generation)",
       "Prompt Engineering",
       "AI-Assisted QA",
       "AI-Assisted Assessment Generation",
@@ -119,6 +121,10 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: "2021 \u2013 Present",
     highlights: [
       {
+        text: "Built Thrive Player, an MCP App pilot that runs a five-module course inside a Claude chat. Claude coaches and reviews; the server withholds grading criteria until review, and a 153-check suite proves it.",
+        href: "/experience/thrive-player",
+      },
+      {
         text: "Architected TAGFORCE, a custom JS/Python automation platform that reduced course production time by 60% and saves $200K+ annually. Adopted across multiple teams.",
         href: "/experience/tagforce-automation-platform",
       },
@@ -136,7 +142,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       },
       "Worked on the rules that guide AI-assisted assessment generation.",
       {
-        text: "Designed and implemented a WCAG 2.1 AAA compliance framework across 45+ courses \u2014 shifting accessibility from end-stage QA to integrated design architecture. Zero post-launch accessibility complaints.",
+        text: "Designed and implemented an accessibility framework that builds 45+ courses to WCAG 2.1 AAA criteria \u2014 shifting accessibility from end-stage QA to integrated design architecture. Zero post-launch accessibility complaints.",
         href: "/experience/wcag-accessibility-at-scale",
       },
       "Own the learning-technology roadmap and AI-governance framework for the content organization; lead architecture reviews with engineering, compliance, and business-unit L&D.",
@@ -166,7 +172,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     ],
   },
   {
-    role: "Financial Analyst & Operations",
+    role: "Accountant",
     company: "The VOID",
     location: "Lindon, Utah",
     period: "2016 \u2013 2019",

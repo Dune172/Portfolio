@@ -16,8 +16,7 @@ export function Footer() {
               {SITE.tagline}
             </p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-stone-400">
-              Making AI and automation work inside real teams, with the
-              learning that makes them stick.
+              Building with AI, and teaching people how.
             </p>
           </div>
 
@@ -43,7 +42,7 @@ export function Footer() {
 
         <div className="mt-12 h-px bg-gradient-to-r from-stone-700 via-stone-600 to-stone-700" />
 
-        <p className="mt-6 text-xs text-stone-600">
+        <p className="mt-6 text-xs text-stone-500">
           &copy; {new Date().getFullYear()} Andrew Swan. All rights reserved.
         </p>
       </div>

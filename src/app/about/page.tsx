@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,7 +10,7 @@ import { EDUCATION } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "How accounting, instructional design and a habit of building tools add up to AI enablement: mapping how teams work, automating the mechanical parts, and training people so the change sticks.",
+    "How accounting, instructional design and a habit of building tools add up to AI education: building AI products, and teaching people so the change sticks.",
 };
 
 export default function AboutPage() {
@@ -49,15 +50,32 @@ export default function AboutPage() {
               $200K annually. I drove enterprise AI adoption by embedding custom
               LLM copilots across three teams &mdash; Design, QA, and Data
               &mdash; delivering 30&ndash;60% efficiency gains with sustained,
-              ongoing usage. I architected a WCAG 2.1 AAA compliance framework
-              that shifted accessibility from a post-production checklist to an
+              ongoing usage. I architected an accessibility framework built
+              on WCAG 2.1 AAA criteria that shifted accessibility from a post-production checklist to an
               integrated design standard across 45+ courses.
             </p>
           </Reveal>
 
           <Reveal>
             <p>
-              Most recently I built two course-production tools: a Chrome
+              At Colibri I also built{" "}
+              <Link
+                href="/experience/thrive-player"
+                className="underline decoration-terra/40 decoration-1 underline-offset-4 transition-colors hover:text-cobalt hover:decoration-cobalt"
+              >
+                Thrive Player
+              </Link>
+              , a pilot that runs a course inside a Claude chat. Claude coaches
+              between interactive cards and reviews what learners build, and
+              the server withholds the grading criteria until review. It is
+              the question I most want to keep working on: how a product can
+              teach someone to use it well.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <p>
+              Alongside it are two course-production tools: a Chrome
               extension that builds Rise 360 lessons straight from Word
               storyboards, and a Python pipeline that drives Storyline 360 from
               storyboard to narrated, timed course. Both follow the same rule:
@@ -85,8 +103,8 @@ export default function AboutPage() {
 
           <Reveal>
             <p>
-              I started in accounting &mdash; four years of financial systems,
-              audit processes, and operational analysis at The VOID. That
+              I started in accounting at The VOID, working on financial
+              systems, audit processes, and operational analysis. That
               background gave me something most learning designers don&rsquo;t
               have: a systems-thinking lens and an instinct for ROI. When I
               pivoted to instructional design, I brought that operational mindset
@@ -109,7 +127,7 @@ export default function AboutPage() {
 
           <Reveal>
             <h2 className="text-2xl font-semibold text-ink">
-              What AI enablement means to me
+              How I teach AI
             </h2>
           </Reveal>
 
@@ -155,9 +173,8 @@ export default function AboutPage() {
 
           <Reveal>
             <p>
-              I designed, funded, and manufactured a board game through
-              Kickstarter &mdash; managing international vendors, production
-              logistics, and a public launch. I founded Summit Percussion
+              I designed a board game and took it to Kickstarter; the campaign
+              failed and it never shipped. I founded Summit Percussion
               Scholarship, a 501(c)(3) helping youth in Utah participate in Drum
               Corps International. I&rsquo;m bilingual in English and Danish. I
               bring the same energy to everything I do: find a system, understand
@@ -189,7 +206,7 @@ export default function AboutPage() {
 
           <Reveal>
             <div className="mt-10 flex gap-4">
-              <Button href="/experience">See My Work</Button>
+              <Button href="/experience#work">See My Work</Button>
               <a
                 href="/andrew-swan-resume.pdf"
                 target="_blank"

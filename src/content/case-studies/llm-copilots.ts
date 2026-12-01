@@ -7,7 +7,7 @@ export const llmCopilots: CaseStudy = {
   description:
     "Embedded custom LLM copilots across Design (45% gain), QA (60% gain), and Data (30% gain) teams \u2014 championing strategic AI integration while managing organizational change.",
   cardSubtitle:
-    "Led platform selection, RAG architecture, prompt governance, and xAPI telemetry for enterprise copilots across Design, QA, and Data teams \u2014 the reference pattern reused for subsequent AI rollouts.",
+    "Led platform selection and prompt governance for enterprise copilots across Design, QA, and Data teams \u2014 the reference pattern reused for subsequent AI rollouts.",
   heroMetric: {
     value: "60%",
     label: "Highest-team efficiency gain",

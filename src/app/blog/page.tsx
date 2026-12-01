@@ -48,7 +48,7 @@ export default function BlogPage() {
                   <p className="mt-3 text-sm leading-relaxed text-muted">
                     {post.description}
                   </p>
-                  <time className="mt-3 block text-xs text-stone-400">
+                  <time className="mt-3 block text-xs text-stone-600">
                     {formatPostDate(post.publishedAt)} &middot; {readingMinutes(post)} min read
                   </time>
                 </div>

@@ -9,7 +9,7 @@ import { getAllCaseStudies } from "@/lib/case-studies";
 export const metadata: Metadata = {
   title: "Experience & Skills",
   description:
-    "Career timeline and technical expertise — from building automation platforms to leading AI integration across learning teams.",
+    "Case studies in AI products, automation and learning technology, with the career timeline and skills behind them.",
 };
 
 export default function ExperiencePage() {
@@ -23,26 +23,82 @@ export default function ExperiencePage() {
             Experience
           </p>
           <h1 className="mt-4 text-3xl font-semibold text-stone-50 sm:text-4xl">
-            Career Timeline
+            What I&rsquo;ve built,{" "}
+            <span className="italic text-stone-400">and where.</span>
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-stone-400">
-            From accounting systems to learning systems &mdash; a career built
-            on making complex things work better.
+            Case studies first, then the career timeline and skills behind
+            them.
           </p>
         </div>
       </section>
 
-      <Section>
+      {/* Case Studies */}
+      <Section id="work" className="scroll-mt-14">
+        <Reveal>
+          <div className="text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-cobalt">
+              Case Studies
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold text-ink">
+              Real Projects.{" "}
+              <span className="italic text-muted">Real Results.</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg text-base text-muted">
+              Each project follows the same arc: identify the systemic problem,
+              architect the solution, measure the impact.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 space-y-0">
+          {caseStudies.map((cs, i) => (
+            <Reveal key={cs.slug} delay={0.08 * i}>
+              <Link
+                href={`/experience/${cs.slug}`}
+                className="group block"
+              >
+                {i > 0 && <hr className="rule" />}
+                <div className="grid gap-6 py-10 md:grid-cols-[1fr_200px] md:items-center">
+                  <div>
+                    <Badge>{cs.category}</Badge>
+                    <h3 className="mt-3 text-xl font-semibold text-ink transition-colors group-hover:text-cobalt sm:text-2xl">
+                      {cs.title}
+                    </h3>
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+                      {cs.description}
+                    </p>
+                  </div>
+                  <div className="md:text-right">
+                    <p
+                      className="text-4xl font-semibold text-terra sm:text-5xl"
+                      style={{ fontFamily: "var(--font-heading)" }}
+                    >
+                      {cs.heroMetric.value}
+                    </p>
+                    <p className="mt-1 text-xs uppercase tracking-wide text-muted">
+                      {cs.heroMetric.label}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="timeline" className="scroll-mt-14 bg-surface">
         {/* Timeline */}
         <div className="mx-auto max-w-2xl space-y-0">
+          <h2 className="text-3xl font-semibold text-ink">Career Timeline</h2>
           {EXPERIENCE.map((job, i) => (
             <Reveal key={job.role} delay={0.08 * i}>
               <div>
                 {i > 0 && <hr className="rule my-0" />}
                 <div className="py-10">
-                  <h2 className="text-xl font-semibold text-ink">
+                  <h3 className="text-xl font-semibold text-ink">
                     {job.role}
-                  </h2>
+                  </h3>
                   <p className="mt-1 text-sm text-muted">
                     {job.officialTitle
                       ? `${job.officialTitle}, ${job.company}`
@@ -85,7 +141,7 @@ export default function ExperiencePage() {
       </Section>
 
       {/* Skills Matrix */}
-      <Section className="bg-surface">
+      <Section>
         <Reveal>
           <div className="text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-cobalt">
@@ -147,7 +203,7 @@ export default function ExperiencePage() {
       </Section>
 
       {/* Education */}
-      <Section>
+      <Section className="bg-surface">
         <div className="mx-auto max-w-2xl">
           <Reveal>
             <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-cobalt">
@@ -168,60 +224,6 @@ export default function ExperiencePage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </Section>
-
-      {/* Case Studies */}
-      <Section className="bg-surface">
-        <Reveal>
-          <div className="text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-cobalt">
-              Case Studies
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold text-ink">
-              Real Projects.{" "}
-              <span className="italic text-muted">Real Results.</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-lg text-base text-muted">
-              Each project follows the same arc: identify the systemic problem,
-              architect the solution, measure the impact.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-12 space-y-0">
-          {caseStudies.map((cs, i) => (
-            <Reveal key={cs.slug} delay={0.08 * i}>
-              <Link
-                href={`/experience/${cs.slug}`}
-                className="group block"
-              >
-                {i > 0 && <hr className="rule" />}
-                <div className="grid gap-6 py-10 md:grid-cols-[1fr,200px] md:items-center">
-                  <div>
-                    <Badge>{cs.category}</Badge>
-                    <h3 className="mt-3 text-xl font-semibold text-ink transition-colors group-hover:text-cobalt sm:text-2xl">
-                      {cs.title}
-                    </h3>
-                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-                      {cs.description}
-                    </p>
-                  </div>
-                  <div className="md:text-right">
-                    <p
-                      className="text-4xl font-semibold text-terra sm:text-5xl"
-                      style={{ fontFamily: "var(--font-heading)" }}
-                    >
-                      {cs.heroMetric.value}
-                    </p>
-                    <p className="mt-1 text-xs uppercase tracking-wide text-muted">
-                      {cs.heroMetric.label}
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
         </div>
       </Section>
     </>

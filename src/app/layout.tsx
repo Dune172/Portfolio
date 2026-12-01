@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   keywords: [
+    "AI product education",
+    "AI education",
+    "MCP Apps",
     "AI enablement",
     "AI process optimization",
     "AI adoption",

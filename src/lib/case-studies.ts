@@ -1,3 +1,4 @@
+import { thrivePlayer } from "@/content/case-studies/thrive-player";
 import { tagforce } from "@/content/case-studies/tagforce";
 import { llmCopilots } from "@/content/case-studies/llm-copilots";
 import { wcagCompliance } from "@/content/case-studies/wcag-compliance";
@@ -8,6 +9,7 @@ import { storylinePipeline } from "@/content/case-studies/storyline-pipeline";
 import type { CaseStudy } from "@/content/case-studies/types";
 
 const caseStudies: CaseStudy[] = [
+  thrivePlayer,
   llmCopilots,
   tagforce,
   riseCourseBuilder,

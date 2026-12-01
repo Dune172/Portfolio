@@ -5,13 +5,13 @@ export function TagforceDiagram() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cobalt mb-6">
           Workflow Transformation
         </p>
-        <div className="grid gap-6 sm:grid-cols-[1fr,auto,1fr] items-center min-w-[500px]">
+        <div className="grid gap-6 sm:grid-cols-[1fr_auto_1fr] items-center min-w-[500px]">
           {/* Before */}
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-terra mb-3">Before TAGFORCE</p>
             {["Template setup", "Content assembly", "Format checks", "QA review", "Publishing"].map((step, i) => (
               <div key={step} className="flex items-center gap-2">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-stone-300 text-[10px] font-semibold text-stone-500">{i + 1}</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-stone-300 text-[10px] font-semibold text-stone-600">{i + 1}</span>
                 <span className="text-sm text-ink-light">{step}</span>
                 <span className="ml-auto text-[10px] text-terra font-medium">Manual</span>
               </div>
@@ -40,9 +40,9 @@ export function TagforceDiagram() {
               { step: "Publishing", auto: true },
             ].map(({ step, auto }, i) => (
               <div key={step} className="flex items-center gap-2">
-                <span className={`flex h-6 w-6 shrink-0 items-center justify-center text-[10px] font-semibold ${auto ? "bg-cobalt text-white" : "border border-stone-300 text-stone-500"}`}>{i + 1}</span>
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center text-[10px] font-semibold ${auto ? "bg-cobalt text-white" : "border border-stone-300 text-stone-600"}`}>{i + 1}</span>
                 <span className="text-sm text-ink-light">{step}</span>
-                <span className={`ml-auto text-[10px] font-medium ${auto ? "text-cobalt" : "text-stone-500"}`}>{auto ? "Automated" : "Human"}</span>
+                <span className={`ml-auto text-[10px] font-medium ${auto ? "text-cobalt" : "text-stone-600"}`}>{auto ? "Automated" : "Human"}</span>
               </div>
             ))}
             <div className="mt-3 border-t border-border pt-2">
