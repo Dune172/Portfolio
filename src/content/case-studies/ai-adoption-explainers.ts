@@ -5,7 +5,7 @@ export const aiAdoptionExplainers: CaseStudy = {
   title: "AI Adoption Explainers: Four Short Videos on Using AI Responsibly at Work",
   category: "AI Enablement",
   description:
-    "Four silent, diagram-led explainer videos for bank employees. They cover which AI tools are approved, how AI changes the work, why accountability stays with people, and when to raise a concern.",
+    "Four silent, diagram-led explainer videos for bank employees on using AI responsibly at work: approved tools, how roles change, raising concerns and human accountability.",
   cardSubtitle:
     "Four motion-graphic explainers, one idea each, built to work with the sound off.",
   heroMetric: {
@@ -13,11 +13,9 @@ export const aiAdoptionExplainers: CaseStudy = {
     label: "Four ideas, one per video",
   },
   challenge:
-    "AI training for employees in a regulated industry tends to go wrong in one of two ways. It's either a policy document nobody reads, or an enthusiastic demo of what AI can do that skips what employees are actually allowed to do. Staff at a bank needed a few ideas they could act on: which tools are safe to use with customer data, what changes in their own role, where they stay accountable, and what to do when something looks wrong. The material also had to work anywhere: in an LMS, in a team meeting, or on a muted screen in an open office.",
-  approach:
-    "I gave each video one idea and kept it short: the four run from 38 to 84 seconds. Instead of footage or a presenter, each video builds a single diagram piece by piece, so the last frame works as a summary of the whole video. All four use the same visual language: AI in amber, people in blue, green and red for approved and not approved, and a flag for anything worth raising. They are silent, and the on-screen text carries the message, so they need no narration and work with the sound off. The examples come from banking work (fraud detection, document processing, a customer who keeps the same banker for ten years), so the ideas land in work the audience already knows.",
+    "Bank employees needed a few AI ideas they could act on: which tools are safe with customer data, what changes in their role, where they stay accountable, and when to raise a concern. The videos had to work anywhere, including on a muted screen in an open office.",
   solution:
-    "Tool approval shows why approved tools differ from public ones: what the approval process checks, and why customer data belongs only in approved tools. How AI changes work splits tasks between AI and people. Raising concerns turns “AI expert” into “effective observer”: notice what seems off, then report it. Human accountability explains why responsibility, and the customer's trust, can't be handed to a model. Each video's text description is under it.",
+    "I gave each video one idea and kept each under 90 seconds. Each one builds a single diagram piece by piece, so the last frame works as a summary and a job aid. They're silent, with on-screen text carrying the message, and the examples come from banking work the audience already knows, such as fraud detection and document processing.",
   results: {
     metrics: [
       { value: "4", label: "Videos, one idea each" },
@@ -25,10 +23,8 @@ export const aiAdoptionExplainers: CaseStudy = {
       { value: "0", label: "Words of narration needed" },
     ],
     narrative:
-      "The four videos work as a short sequence or on their own, and because each ends on a summary diagram, the last frame doubles as a job aid. Leaving out narration keeps them easy to maintain: when a policy changes, a label in a diagram changes, and there's no voiceover to record again.",
+      "The videos work as a sequence or on their own. With no narration, a policy change means editing a label in a diagram, not recording a voiceover again.",
   },
-  reflection:
-    "Working without narration made every idea fit in a diagram, and that was a useful test. If an idea about AI policy can't be shown in boxes, arrows and two colors, it probably isn't clear enough to train on yet.",
   videos: [
     {
       src: "/media/explainers/ai-tool-approval.mp4",

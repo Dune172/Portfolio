@@ -1,4 +1,4 @@
-export type CaseStudySection = "challenge" | "approach" | "solution" | "results";
+export type CaseStudySection = "challenge" | "solution" | "results";
 
 /**
  * A self-hosted video shown inside a case study. Videos on this site are
@@ -27,8 +27,9 @@ export interface CaseStudy {
     value: string;
     label: string;
   };
+  /** The problem, in two or three sentences. */
   challenge: string;
-  approach: string;
+  /** What I did, in one short paragraph. */
   solution: string;
   results: {
     metrics: Array<{
@@ -37,7 +38,6 @@ export interface CaseStudy {
     }>;
     narrative: string;
   };
-  reflection: string;
   videos?: CaseStudyVideo[];
   /** Blog post slugs to link from this page once they are published. */
   relatedPosts?: string[];

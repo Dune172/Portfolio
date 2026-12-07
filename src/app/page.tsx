@@ -4,21 +4,18 @@ import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
-import { LeadershipSummary } from "@/components/leadership/Leadership";
-import { LEADERSHIP_INTRO } from "@/content/leadership";
 import { getFeaturedCaseStudies } from "@/lib/case-studies";
-import { getRecentPosts } from "@/lib/blog";
 import { Headshot } from "@/components/home/Headshot";
 import { CompanyLogo } from "@/components/home/CompanyLogo";
 import {
   ColibriLogo,
   JoyceLogo,
   VoidLogo,
-  MeritGamesLogo,
   DrumlineLogo,
+  OnCourseLearningLogo,
+  MeritGamesLogo,
   D2RRandomizerLogo,
   SummitPercussionLogo,
-  OnCourseLearningLogo,
 } from "@/components/home/logos";
 
 export const metadata: Metadata = {
@@ -29,7 +26,6 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const featured = getFeaturedCaseStudies();
-  const recentPosts = getRecentPosts(3);
 
   return (
     <>
@@ -202,32 +198,6 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Leadership */}
-      <Section>
-        <Reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-cobalt">
-            Leadership
-          </p>
-          <div className="flex items-end justify-between">
-            <h2 className="mt-3 text-3xl font-semibold text-ink lg:text-4xl">
-              How I lead
-            </h2>
-            <Button
-              href="/about#leadership"
-              variant="secondary"
-              className="hidden sm:inline-flex"
-            >
-              More on Leadership
-            </Button>
-          </div>
-          <hr className="rule mt-6 mb-6" />
-          <p className="mb-10 max-w-2xl text-[17px] leading-relaxed text-ink-light">
-            {LEADERSHIP_INTRO}
-          </p>
-        </Reveal>
-        <LeadershipSummary />
-      </Section>
-
       {/* Beyond the Day Job */}
       <Section className="bg-surface">
         <Reveal>
@@ -317,66 +287,6 @@ export default function HomePage() {
               </Reveal>
             );
           })}
-        </div>
-      </Section>
-
-      {/* Blog Preview */}
-      <Section>
-        <Reveal>
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-cobalt">
-                Thinking
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold text-ink">
-                Recent Writing
-              </h2>
-            </div>
-            <Button
-              href="/blog"
-              variant="secondary"
-              className="hidden sm:inline-flex"
-            >
-              All Posts
-            </Button>
-          </div>
-
-          <hr className="rule mt-6 mb-8" />
-        </Reveal>
-
-        <div className="space-y-0">
-          {recentPosts.map((post, i) => (
-            <Reveal key={post.slug} delay={0.08 * i}>
-              <Link href={`/blog/${post.slug}`} className="group block">
-                {i > 0 && <hr className="rule" />}
-                <div className="flex items-center justify-between gap-6 py-6">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-base font-semibold text-ink transition-colors group-hover:text-cobalt">
-                      {post.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted max-sm:hidden line-clamp-1">
-                      {post.description}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <Badge>{post.category}</Badge>
-                    <span
-                      className="blog-arrow text-cobalt"
-                      aria-hidden="true"
-                    >
-                      &rarr;
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-6 text-center sm:hidden">
-          <Button href="/blog" variant="secondary">
-            All Posts
-          </Button>
         </div>
       </Section>
     </>

@@ -100,82 +100,6 @@ export function LlmCopilotsDiagram() {
   );
 }
 
-export function WcagDiagram() {
-  return (
-    <figure className="my-10">
-      <div className="border border-border bg-surface p-6 sm:p-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cobalt mb-6">
-          Three-Layer Accessibility Architecture
-        </p>
-        <div className="space-y-3">
-          {[
-            { layer: "01", title: "Standards Framework", desc: "WCAG AAA criteria translated into content-specific development guidelines", color: "bg-cobalt" },
-            { layer: "02", title: "Automated Tooling", desc: "Pipeline-integrated checks catching violations before human review", color: "bg-terra" },
-            { layer: "03", title: "Team Training", desc: "Mindset shift from compliance checkbox to inclusive design culture", color: "bg-ink" },
-          ].map(({ layer, title, desc, color }) => (
-            <div key={layer} className="flex gap-4 items-start">
-              <div className={`flex h-8 w-8 shrink-0 items-center justify-center text-[11px] font-semibold text-white ${color}`}>
-                {layer}
-              </div>
-              <div className="flex-1 border-b border-border pb-3">
-                <p className="text-sm font-semibold text-ink">{title}</p>
-                <p className="mt-0.5 text-xs text-muted">{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-cobalt">
-            <path d="M8 1v14M1 8h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-          <span className="text-xs text-muted">Layers compound: each one makes the next more effective</span>
-        </div>
-      </div>
-      <figcaption className="mt-3 text-xs text-muted text-center">
-        Accessibility embedded at every level — not bolted on at the end.
-      </figcaption>
-    </figure>
-  );
-}
-
-export function LmsDiagram() {
-  return (
-    <figure className="my-10">
-      <div className="border border-border bg-surface p-6 sm:p-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cobalt mb-6">
-          LMS Operations Overview
-        </p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {[
-            { area: "User Management", items: ["Automated provisioning", "Role-based access", "Self-service onboarding"], users: "2,000+" },
-            { area: "Content Delivery", items: ["Course organization", "Version control", "Completion tracking"], users: "45+ courses" },
-            { area: "Reporting", items: ["Standardized dashboards", "Self-service data access", "Compliance reporting"], users: "Faculty + Admin" },
-            { area: "System Health", items: ["Uptime monitoring", "Issue documentation", "Knowledge base"], users: "Zero downtime" },
-          ].map(({ area, items, users }) => (
-            <div key={area} className="border border-border bg-background p-4">
-              <div className="flex items-baseline justify-between">
-                <p className="text-sm font-semibold text-ink">{area}</p>
-                <span className="text-[10px] font-medium uppercase tracking-wider text-cobalt">{users}</span>
-              </div>
-              <div className="mt-2 space-y-1">
-                {items.map((item) => (
-                  <p key={item} className="text-xs text-muted flex items-center gap-1.5">
-                    <span className="h-px w-2 bg-terra" aria-hidden="true" />
-                    {item}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <figcaption className="mt-3 text-xs text-muted text-center">
-        Four interconnected operational areas supporting 2,000+ learners in healthcare education.
-      </figcaption>
-    </figure>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* Shared bits for the newer diagrams                                  */
 /* ------------------------------------------------------------------ */
@@ -265,35 +189,6 @@ export function RiseRoiDiagram() {
   );
 }
 
-export function RiseTimeSplitDiagram() {
-  const parts = [
-    { label: "Storyboard prep", min: 28, tone: "bg-stone-400" },
-    { label: "Rise Course Builder run", min: 3, tone: "bg-charcoal" },
-    { label: "Cleanup in Rise", min: 95, tone: "bg-cobalt" },
-  ];
-  const total = parts.reduce((n, p) => n + p.min, 0);
-  return (
-    <DiagramFrame
-      label="About 2 hours per course"
-      caption="Average developer time per course. Cleanup is three-quarters of it, so that's the next thing to improve."
-    >
-      <div className="flex h-5 w-full overflow-hidden" aria-hidden="true">
-        {parts.map((p) => (
-          <div key={p.label} className={p.tone} style={{ width: `${(p.min / total) * 100}%` }} />
-        ))}
-      </div>
-      <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-light">
-        {parts.map((p) => (
-          <li key={p.label} className="flex items-center gap-2">
-            <span className={`h-3 w-3 shrink-0 ${p.tone}`} aria-hidden="true" />
-            {p.label}: <span className="font-semibold text-ink">{p.min} min</span>
-          </li>
-        ))}
-      </ul>
-    </DiagramFrame>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* Content Studio                                                      */
 /* ------------------------------------------------------------------ */
@@ -305,67 +200,6 @@ function Step({ children, tone = "plain" }: { children: React.ReactNode; tone?: 
     human: "border-cobalt/40 bg-cobalt-light text-ink-light",
   }[tone];
   return <div className={`border px-3 py-2 text-sm leading-snug ${styles}`}>{children}</div>;
-}
-
-export function ContentStudioWorkflowDiagram() {
-  const oldFlow = [
-    "Writer drafts with AI",
-    "Writer edits in Word",
-    "Designer reviews",
-    "QA copyedits",
-    "Developer rebuilds it in the authoring tool",
-    "Final QA",
-  ];
-  return (
-    <DiagramFrame
-      label="Old workflow vs. new"
-      caption="The old workflow used AI for the first draft only. The new one puts an AI coach beside each role, and a person confirms every step."
-    >
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-terra">
-        Before: six handoffs in a row
-      </p>
-      <ol className="grid gap-2 sm:grid-cols-3">
-        {oldFlow.map((s, i) => (
-          <li key={s} className="flex items-start gap-2">
-            <span className="mt-2 text-[10px] font-semibold text-stone-500">{i + 1}</span>
-            <div className="flex-1">
-              <Step>{s}</Step>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <p className="mb-3 mt-8 text-xs font-semibold uppercase tracking-wider text-cobalt">
-        After: two roles, each with a coach
-      </p>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div>
-          <p className="mb-2 text-sm font-semibold text-ink">Writer or subject expert</p>
-          <div className="space-y-2">
-            <Step tone="human">Guided intake: objectives and quiz questions</Step>
-            <Step tone="ai">AI drafts the content</Step>
-            <Step tone="human">Writer checks and edits with the Writing Coach</Step>
-          </div>
-        </div>
-        <div>
-          <p className="mb-2 text-sm font-semibold text-ink">Learning designer</p>
-          <div className="space-y-2">
-            <Step tone="human">Designs and builds with the Design Coach, on brand and tone</Step>
-            <Step tone="human">Subject expert approves the changes</Step>
-            <Step>Export to the LMS or authoring tool</Step>
-          </div>
-        </div>
-      </div>
-      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted">
-        <li className="flex items-center gap-2">
-          <span className="h-3 w-3 border border-terra/40 bg-terra-light" aria-hidden="true" /> AI does it
-        </li>
-        <li className="flex items-center gap-2">
-          <span className="h-3 w-3 border border-cobalt/40 bg-cobalt-light" aria-hidden="true" /> A person does or confirms it
-        </li>
-      </ul>
-    </DiagramFrame>
-  );
 }
 
 export function GuidedCreationDiagram() {
@@ -393,55 +227,6 @@ export function GuidedCreationDiagram() {
           </li>
         ))}
       </ol>
-    </DiagramFrame>
-  );
-}
-
-export function DesignCoachDiagram() {
-  const levers = [
-    { name: "Improve clarity", actions: "Rewrite explanations for high-error objectives, add worked examples and short misconception busters" },
-    { name: "Increase retrieval and practice", actions: "Low-stakes checks every few minutes, spaced retrieval in later modules, recall over recognition" },
-    { name: "Strengthen alignment", actions: "Every assessment item maps to a taught objective; no surprise items" },
-    { name: "Reduce friction", actions: "Shorter blocks, better chunking, micro-summaries, clearer navigation" },
-  ];
-  const weights = [
-    { label: "Learning mastery", pct: 60 },
-    { label: "Learning efficiency", pct: 25 },
-    { label: "Readiness and confidence", pct: 15 },
-  ];
-  return (
-    <DiagramFrame
-      label="What the Design Coach checks"
-      caption="Each suggestion names the objective or quiz item behind it, and the designer accepts or declines it. The coach weighs outcomes in the proportions shown."
-    >
-      <div className="grid gap-3 sm:grid-cols-2">
-        {levers.map((l, i) => (
-          <div key={l.name} className="border border-border bg-background p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-cobalt">Lever {i + 1}</p>
-            <p className="mt-1 font-semibold text-ink">{l.name}</p>
-            <p className="mt-1 text-sm leading-relaxed text-ink-light">{l.actions}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mb-2 mt-8 text-xs font-semibold uppercase tracking-wider text-ink">Weighted outcomes</p>
-      <div className="flex h-8 w-full overflow-hidden text-xs font-semibold text-white">
-        {weights.map((w, i) => (
-          <div
-            key={w.label}
-            className={`flex items-center justify-center ${["bg-cobalt", "bg-cobalt-dark", "bg-terra"][i]}`}
-            style={{ width: `${w.pct}%` }}
-          >
-            {w.pct}%
-          </div>
-        ))}
-      </div>
-      <ul className="mt-3 grid gap-1 text-sm text-ink-light sm:grid-cols-3">
-        {weights.map((w) => (
-          <li key={w.label}>
-            {w.label}: <span className="font-semibold text-ink">{w.pct}%</span>
-          </li>
-        ))}
-      </ul>
     </DiagramFrame>
   );
 }

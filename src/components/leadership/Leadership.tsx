@@ -30,24 +30,19 @@ function Header({ item }: { item: LeadershipItem }) {
   );
 }
 
-/** Detailed version for the About page: every item with its points. */
+/** Leadership cards for the About page. */
 export function LeadershipDetail() {
   return (
-    <div className="not-prose space-y-6">
+    <div className="not-prose grid gap-5 sm:grid-cols-2">
       {LEADERSHIP.map((item) => (
-        <Reveal key={item.id}>
+        <Reveal key={item.id} className="h-full">
           <section
             id={`lead-${item.id}`}
-            className="rounded-md border border-border bg-white/60 p-6 sm:p-7"
+            className="h-full rounded-md border border-border bg-white/60 p-6"
           >
             <Header item={item} />
             <Metrics item={item} />
-            <p className="mt-4 text-[16px] leading-relaxed text-ink-light">{item.summary}</p>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-light marker:text-cobalt">
-              {item.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink-light">{item.summary}</p>
           </section>
         </Reveal>
       ))}
@@ -55,25 +50,3 @@ export function LeadershipDetail() {
   );
 }
 
-/** Compact grid for the home page, linking to the detail on About. */
-export function LeadershipSummary() {
-  return (
-    <div className="grid gap-5 sm:grid-cols-2">
-      {LEADERSHIP.map((item, i) => (
-        <Reveal key={item.id} delay={i * 0.06} className="h-full">
-          <Link
-            href={`/about#lead-${item.id}`}
-            className="group block h-full rounded-md border border-border bg-white/60 p-6 transition-colors hover:border-cobalt"
-          >
-            <Header item={item} />
-            <Metrics item={item} />
-            <p className="mt-4 text-[15px] leading-relaxed text-ink-light">{item.summary}</p>
-            <span className="mt-4 inline-block text-sm font-semibold text-cobalt group-hover:text-ink">
-              Details &rarr;
-            </span>
-          </Link>
-        </Reveal>
-      ))}
-    </div>
-  );
-}

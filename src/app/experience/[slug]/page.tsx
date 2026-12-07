@@ -12,13 +12,8 @@ import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import {
   TagforceDiagram,
   LlmCopilotsDiagram,
-  WcagDiagram,
-  LmsDiagram,
   RiseRoiDiagram,
-  RiseTimeSplitDiagram,
-  ContentStudioWorkflowDiagram,
   GuidedCreationDiagram,
-  DesignCoachDiagram,
   ThriveFindingsDiagram,
 } from "@/components/case-studies/Diagrams";
 import { CaseStudyVideo } from "@/components/case-studies/CaseStudyVideo";
@@ -29,18 +24,9 @@ type PlacedDiagram = { after: CaseStudySection; Component: React.ComponentType }
 const DIAGRAMS: Record<string, PlacedDiagram[]> = {
   "tagforce-automation-platform": [{ after: "solution", Component: TagforceDiagram }],
   "llm-copilot-integration": [{ after: "solution", Component: LlmCopilotsDiagram }],
-  "wcag-accessibility-at-scale": [{ after: "solution", Component: WcagDiagram }],
-  "enterprise-lms-administration": [{ after: "solution", Component: LmsDiagram }],
-  "rise-course-builder": [
-    { after: "results", Component: RiseRoiDiagram },
-    { after: "results", Component: RiseTimeSplitDiagram },
-  ],
-  "content-studio": [
-    { after: "challenge", Component: ContentStudioWorkflowDiagram },
-    { after: "solution", Component: GuidedCreationDiagram },
-    { after: "solution", Component: DesignCoachDiagram },
-  ],
-  "thrive-pilot-review": [{ after: "approach", Component: ThriveFindingsDiagram }],
+  "rise-course-builder": [{ after: "results", Component: RiseRoiDiagram }],
+  "content-studio": [{ after: "solution", Component: GuidedCreationDiagram }],
+  "thrive-pilot-review": [{ after: "solution", Component: ThriveFindingsDiagram }],
 };
 
 export function generateStaticParams() {
@@ -96,9 +82,8 @@ export default async function CaseStudyPage({
   );
 
   const sections: { key: CaseStudySection; heading: string; content: string }[] = [
-    { key: "challenge", heading: "The Challenge", content: cs.challenge },
-    { key: "approach", heading: "The Approach", content: cs.approach },
-    { key: "solution", heading: "The Solution", content: cs.solution },
+    { key: "challenge", heading: "The Problem", content: cs.challenge },
+    { key: "solution", heading: "What I Did", content: cs.solution },
   ];
 
   return (
@@ -171,11 +156,11 @@ export default async function CaseStudyPage({
             <div className="mb-14">
               <div className="mb-5 flex items-center gap-3">
                 <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cobalt">
-                  04
+                  03
                 </span>
                 <div className="h-px flex-1 bg-border" />
               </div>
-              <h2 className="text-2xl font-semibold text-ink">The Results</h2>
+              <h2 className="text-2xl font-semibold text-ink">Results</h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-3">
                 {cs.results.metrics.map((m) => (
                   <MetricCard key={m.label} value={m.value} label={m.label} />
@@ -185,16 +170,6 @@ export default async function CaseStudyPage({
                 {cs.results.narrative}
               </p>
               {extrasAfter("results")}
-            </div>
-          </Reveal>
-
-          {/* Reflection */}
-          <Reveal>
-            <div className="mb-14 border-l-2 border-cobalt bg-cobalt-light p-6 sm:p-8">
-              <h2 className="text-xl font-semibold text-ink">Reflection</h2>
-              <p className="mt-4 text-[17px] italic leading-[1.8] text-ink-light">
-                {cs.reflection}
-              </p>
             </div>
           </Reveal>
 

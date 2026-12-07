@@ -43,7 +43,7 @@ export default function ProjectsPage() {
       </section>
 
       <Section>
-        <div className="mx-auto max-w-4xl space-y-16">
+        <div className="mx-auto max-w-4xl space-y-12">
           {PROJECTS.map((p) => {
             const posts = getPostsBySlugs(p.relatedPosts ?? []);
             return (
@@ -76,15 +76,6 @@ export default function ProjectsPage() {
                     {p.summary}
                   </p>
 
-                  <div className="mt-6 border-l-2 border-cobalt bg-cobalt-light p-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cobalt">
-                      Why it matters
-                    </p>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink-light">
-                      {p.whyItMatters}
-                    </p>
-                  </div>
-
                   <ul className="mt-6 list-disc space-y-2 pl-6 text-[15px] leading-relaxed text-ink-light marker:text-cobalt">
                     {p.highlights.map((h) => (
                       <li key={h}>{h}</li>
@@ -115,7 +106,7 @@ export default function ProjectsPage() {
                     </div>
                   )}
                 </article>
-                <hr className="rule mt-16" />
+                <hr className="rule mt-12" />
               </Reveal>
             );
           })}

@@ -13,7 +13,6 @@ export const SITE = {
 export const NAV_ITEMS = [
   { label: "About", href: "/about" },
   { label: "Experience", href: "/experience" },
-  { label: "Approach", href: "/approach" },
   { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -22,80 +21,38 @@ export const NAV_ITEMS = [
 export const SKILLS = {
   ai: {
     title: "AI Enablement & Automation",
-    description:
-      "Finding the mechanical work in a workflow, automating it with guardrails people can see, and getting teams to keep using it.",
     items: [
-      "AI Process Optimization",
       "Workflow Mapping",
       "LLM Integration",
-      "Custom Copilot Architecture",
-      "RAG (Retrieval-Augmented Generation)",
-      "Prompt Engineering",
-      "AI-Assisted QA",
-      "AI-Assisted Assessment Generation",
-      "Human-in-the-Loop Review Gates",
-      "Automated Content Verification",
-      "Desktop RPA (pywinauto / UI Automation)",
+      "Prompt Engineering & Governance",
+      "Human-in-the-Loop Review",
+      "AI Change Management",
       "Browser Automation (Chrome Extensions)",
-      "AI Strategy & Change Management",
-      "AI Governance",
-      "Evaluation Frameworks",
+      "Desktop UI Automation (Python)",
     ],
   },
   strategy: {
-    title: "Learning Strategy & Design",
-    description:
-      "Assessing needs, architecting curricula, and measuring learning outcomes.",
+    title: "Learning Design",
     items: [
       "Needs Assessment",
-      "Learning Analytics",
-      "Curriculum Architecture",
-      "ADDIE & SAM",
-      "Agile Development",
       "Backward Design",
-      "Universal Design for Learning",
       "Assessment Design",
-      "Blended Learning Design",
-      "Microlearning",
-      "Kirkpatrick Levels 1\u20134",
-      "Learning Impact Measurement",
+      "Universal Design for Learning",
+      "Learning Analytics (xAPI, LRS)",
+      "Kirkpatrick & LTEM",
+      "Video & Motion Graphics",
     ],
   },
   technology: {
-    title: "Technology & Development",
-    description:
-      "Building and optimizing the technical systems that deliver learning at scale.",
+    title: "Technology",
     items: [
-      "JavaScript & Python",
-      "Node.js",
-      "HTML & CSS",
-      "xAPI & SCORM",
-      "LTI 1.3",
-      "cmi5",
-      "LRS (Learning Record Store)",
-      "API Integration",
+      "JavaScript, TypeScript & Python",
+      "Next.js & React",
+      "xAPI, SCORM & cmi5",
+      "Accessibility (WCAG 2.1 AAA criteria, 2.2 AA)",
+      "Articulate Storyline & Rise",
       "LMS Administration",
-      "Custom Tool Development",
-      "Automated Testing",
-      "Playwright",
-      "axe-core",
-      "CI/CD",
-      "WCAG 2.1 AAA / 2.2 AA",
-      "Section 508",
       "Git",
-    ],
-  },
-  leadership: {
-    title: "Leadership & Operations",
-    description:
-      "Leading cross-functional initiatives and driving measurable business outcomes.",
-    items: [
-      "Stakeholder Management",
-      "Cross-Functional Leadership",
-      "Change Management",
-      "Project Management",
-      "Vendor Management",
-      "ROI Measurement",
     ],
   },
 } as const;
@@ -120,39 +77,34 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: "2021 \u2013 Present",
     highlights: [
       {
-        text: "Architected TAGFORCE, a custom JS/Python automation platform that reduced course production time by 60% and saves $200K+ annually. Adopted across multiple teams.",
+        text: "Built TAGFORCE, a JavaScript and Python automation platform: 60% faster course production and $200K+ saved a year.",
         href: "/experience/tagforce-automation-platform",
       },
       {
-        text: "Built Rise Course Builder, a Chrome extension that builds Articulate Rise 360 lessons straight from the team\u2019s Word storyboards. No AI rewriting: a word-by-word check proves nothing was dropped, and a report compares every saved block with its source. In its first month it built 55 courses and saved $8,958 and 224 developer hours.",
+        text: "Built Rise Course Builder, a Chrome extension that builds Rise 360 courses from Word storyboards, word for word. First month: 55 courses, $8,958 saved.",
         href: "/experience/rise-course-builder",
       },
       {
-        text: "Built a Python pipeline that drives Storyline 360 end to end (storyboard cleanup, slide build, text fill, AI narration and text timing) behind a human sign-off gate. Profiling the UI automation halved the time to build each slide.",
-        href: "/experience/storyline-build-pipeline",
-      },
-      {
-        text: "Led enterprise AI integration strategy: embedded custom LLM copilots in Design (45% gain), QA (60% gain), and Data (30% gain) teams, as reported by each team\u2019s project and product managers. Trained 60\u201380 people and drove change adoption and stakeholder alignment across all three.",
+        text: "Led the rollout of LLM copilots to Design, QA and Data teams, with 30–60% efficiency gains reported by their managers. Trained 60–80 people.",
         href: "/experience/llm-copilot-integration",
       },
       {
-        text: "Designed Content Studio, an AI course-creation workflow with a guided intake and two AI coaches that review drafts against learning-design principles and the brand. A person confirms every step. Now being built.",
-        href: "/experience/content-studio",
-      },
-      {
-        text: "Reviewed the pilot of Thrive, an AI-skills course, and built the proof of concept that moved the course inside the AI tool itself. It became Thrive 2.0.",
+        text: "Reviewed the pilot of Thrive, an AI-skills course, and built the proof of concept that became Thrive 2.0.",
         href: "/experience/thrive-pilot-review",
       },
       {
-        text: "Made four silent, diagram-led explainer videos on using AI responsibly at work: approved tools, how roles change, raising concerns and human accountability.",
+        text: "Designed Content Studio, an AI course-creation tool with a guided intake and two AI coaches. Now being built.",
+        href: "/experience/content-studio",
+      },
+      {
+        text: "Made four silent explainer videos on using AI responsibly at work.",
         href: "/experience/ai-adoption-explainers",
       },
-      "Worked on the rules that guide AI-assisted assessment generation.",
       {
-        text: "Designed and implemented a WCAG 2.1 AAA compliance framework across 45+ courses \u2014 shifting accessibility from end-stage QA to integrated design architecture. Zero post-launch accessibility complaints.",
-        href: "/experience/wcag-accessibility-at-scale",
+        text: "Built a Python pipeline that drives Storyline 360 from Word storyboard to narrated course, behind a human sign-off.",
+        href: "/experience/storyline-build-pipeline",
       },
-      "Own the learning-technology roadmap and AI-governance framework for the content organization; lead architecture reviews with engineering, compliance, and business-unit L&D.",
+      "Made WCAG 2.1 AAA criteria part of the design process across 45+ courses.",
     ],
   },
   {
@@ -161,9 +113,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     location: "Utah",
     period: "2021 \u2013 Present",
     highlights: [
-      "Lead a staff of three and teach and manage 30\u201340 student performers each season, in a paid role alongside my work at Colibri.",
-      "Grew the program from about 20 students to 30\u201340 over five years.",
-      "Design the ensemble\u2019s drill in Pyware 3D, set the section\u2019s instrumentation and wrote its bass drum tuning guide.",
+      "Lead a staff of three and 30–40 student performers each season, up from about 20 students five years ago.",
     ],
   },
   {
@@ -172,10 +122,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     location: "Remote",
     period: "2020 \u2013 2021",
     highlights: [
-      {
-        text: "Managed enterprise LMS operations serving 2,000+ users. Redesigned admin workflows, built standardized reporting dashboards, and streamlined user onboarding.",
-        href: "/experience/enterprise-lms-administration",
-      },
+      "Ran an LMS for 2,000+ users and rebuilt its admin workflows, reporting and onboarding.",
     ],
   },
   {
@@ -184,7 +131,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     location: "Lindon, Utah",
     period: "2016 \u2013 2019",
     highlights: [
-      "Built ROI models and audit workflows for a multi-location immersive-entertainment operation \u2014 the cost-per-experience framework I developed there directly informs my cost-per-learning-hour thinking today.",
+      "Built ROI models and audit workflows for a multi-location entertainment business.",
     ],
   },
 ];

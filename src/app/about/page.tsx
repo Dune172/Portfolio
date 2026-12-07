@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadershipDetail } from "@/components/leadership/Leadership";
-import { LEADERSHIP_INTRO, LEADERSHIP_STYLE } from "@/content/leadership";
+import { LEADERSHIP_INTRO } from "@/content/leadership";
 import { EDUCATION } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Narrative — impact-first structure */}
+      {/* Narrative */}
       <Section>
         <article className="mx-auto max-w-2xl space-y-7 text-[17px] leading-[1.8] text-ink-light">
           <Reveal>
@@ -42,38 +43,28 @@ export default function AboutPage() {
 
           <Reveal>
             <p>
-              At Colibri Group, I lead the design and deployment of learning
-              technology systems across course development, quality assurance,
-              and content operations. I built TAGFORCE, a custom automation
-              platform that reduced course production time by 60% and saves over
-              $200K annually. I drove enterprise AI adoption by embedding custom
-              LLM copilots across three teams &mdash; Design, QA, and Data
-              &mdash; delivering 30&ndash;60% efficiency gains with sustained,
-              ongoing usage. I architected a WCAG 2.1 AAA compliance framework
-              that shifted accessibility from a post-production checklist to an
-              integrated design standard across 45+ courses.
+              At Colibri Group I build the tools and the training that help
+              teams adopt AI and automation. I built TAGFORCE, an automation
+              platform that cut course production time by 60% and saves over
+              $200K a year. I led the rollout of LLM copilots to three teams,
+              where managers reported 30&ndash;60% efficiency gains. I built
+              Rise Course Builder, which saved $8,958 in its first month, and
+              made WCAG 2.1 AAA criteria part of the design process across 45+
+              courses.
             </p>
           </Reveal>
 
           <Reveal>
             <p>
-              Most recently I built two course-production tools: a Chrome
-              extension that builds Rise 360 lessons straight from Word
-              storyboards, and a Python pipeline that drives Storyline 360 from
-              storyboard to narrated, timed course. Both follow the same rule:
-              automation may change a course&rsquo;s structure, never its
-              wording, and a check proves it.
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <p>
-              That work spans three domains: architecting learning ecosystems,
-              automating development operations, and building the analytics
-              infrastructure that proves it all works. I don&rsquo;t just build
-              solutions &mdash; I identify operational bottlenecks, propose
-              strategy to leadership, build and deploy the tools, train the
-              teams, and measure the business impact.
+              Two rules run through all of it. Automation can change a
+              course&rsquo;s structure, never its wording, and a check proves
+              it. AI drafts and advises, and a person decides.{" "}
+              <Link
+                href="/approach"
+                className="font-semibold text-cobalt underline-offset-4 hover:underline"
+              >
+                How I design learning &rarr;
+              </Link>
             </p>
           </Reveal>
 
@@ -85,45 +76,11 @@ export default function AboutPage() {
 
           <Reveal>
             <p>
-              I started in accounting &mdash; four years of financial systems,
-              audit processes, and operational analysis at The VOID. That
-              background gave me something most learning designers don&rsquo;t
-              have: a systems-thinking lens and an instinct for ROI. When I
-              pivoted to instructional design, I brought that operational mindset
-              with me.
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <p>
-              My M.Ed. in Instructional Design from WGU gave me the pedagogical
-              foundation. My first learning role at Ameritech College &mdash;
-              administering an LMS serving 2,000+ users &mdash; gave me the
-              operational backbone. At Colibri, I found the space to combine
-              both: designing the learner experience and engineering the
-              ecosystem that makes it possible.
-            </p>
-          </Reveal>
-
-          <hr className="rule my-10" />
-
-          <Reveal>
-            <h2 className="text-2xl font-semibold text-ink">
-              What AI enablement means to me
-            </h2>
-          </Reveal>
-
-          <Reveal>
-            <p>
-              It starts with the workflow, not the model. I map where a
-              team&rsquo;s time actually goes, separate the steps that need
-              human judgment from the ones that are mechanical, and automate the
-              mechanical ones with guardrails the team can see: a check that no
-              wording changed, a sign-off before anything builds, a report of
-              every difference. Then I train people on the new way of working
-              and measure whether it stuck. That last part is where most
-              rollouts fail, and it&rsquo;s where a learning background pays
-              off.
+              I started as an accountant at The VOID, which gave me an
+              instinct for systems and ROI. An M.Ed. in Instructional Design
+              and an LMS role at Ameritech College came next. At Colibri I
+              combine the two: designing how people learn, and building the
+              systems that deliver it.
             </p>
           </Reveal>
 
@@ -141,27 +98,19 @@ export default function AboutPage() {
 
           <LeadershipDetail />
 
-          <Reveal>
-            <p>{LEADERSHIP_STYLE}</p>
-          </Reveal>
-
           <hr className="rule my-10" />
 
           <Reveal>
-            <h2 className="text-2xl font-semibold text-ink">
-              Beyond the day job
-            </h2>
-          </Reveal>
-
-          <Reveal>
             <p>
-              I designed, funded, and manufactured a board game through
-              Kickstarter &mdash; managing international vendors, production
-              logistics, and a public launch. I founded Summit Percussion
-              Scholarship, a 501(c)(3) helping youth in Utah participate in Drum
-              Corps International. I&rsquo;m bilingual in English and Danish. I
-              bring the same energy to everything I do: find a system, understand
-              it deeply, and make it better.
+              On my own time I build software, from an AI writing coach to a live
+              game randomizer (see{" "}
+              <Link
+                href="/projects"
+                className="font-semibold text-cobalt underline-offset-4 hover:underline"
+              >
+                Projects
+              </Link>
+              ). I&rsquo;m bilingual in English and Danish.
             </p>
           </Reveal>
         </article>
