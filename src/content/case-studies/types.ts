@@ -1,3 +1,22 @@
+export type CaseStudySection = "challenge" | "approach" | "solution" | "results";
+
+/**
+ * A self-hosted video shown inside a case study. Videos on this site are
+ * silent, so `description` is the text alternative for the video-only
+ * content (WCAG 1.2.1) and is shown under the player.
+ */
+export interface CaseStudyVideo {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  title: string;
+  caption: string;
+  description: string;
+  /** Which section the video follows. */
+  after: CaseStudySection;
+}
+
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -19,6 +38,7 @@ export interface CaseStudy {
     narrative: string;
   };
   reflection: string;
+  videos?: CaseStudyVideo[];
   /** Blog post slugs to link from this page once they are published. */
   relatedPosts?: string[];
   publishedAt: string;

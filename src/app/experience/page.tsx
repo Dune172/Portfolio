@@ -197,7 +197,7 @@ export default function ExperiencePage() {
                 className="group block"
               >
                 {i > 0 && <hr className="rule" />}
-                <div className="grid gap-6 py-10 md:grid-cols-[1fr,200px] md:items-center">
+                <div className="grid gap-6 py-10 md:grid-cols-[1fr_200px] md:items-center">
                   <div>
                     <Badge>{cs.category}</Badge>
                     <h3 className="mt-3 text-xl font-semibold text-ink transition-colors group-hover:text-cobalt sm:text-2xl">

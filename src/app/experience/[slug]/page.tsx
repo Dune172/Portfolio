@@ -14,13 +14,33 @@ import {
   LlmCopilotsDiagram,
   WcagDiagram,
   LmsDiagram,
+  RiseRoiDiagram,
+  RiseTimeSplitDiagram,
+  ContentStudioWorkflowDiagram,
+  GuidedCreationDiagram,
+  DesignCoachDiagram,
+  ThriveFindingsDiagram,
 } from "@/components/case-studies/Diagrams";
+import { CaseStudyVideo } from "@/components/case-studies/CaseStudyVideo";
+import type { CaseStudySection } from "@/content/case-studies/types";
 
-const DIAGRAM_MAP: Record<string, React.ComponentType> = {
-  "tagforce-automation-platform": TagforceDiagram,
-  "llm-copilot-integration": LlmCopilotsDiagram,
-  "wcag-accessibility-at-scale": WcagDiagram,
-  "enterprise-lms-administration": LmsDiagram,
+type PlacedDiagram = { after: CaseStudySection; Component: React.ComponentType };
+
+const DIAGRAMS: Record<string, PlacedDiagram[]> = {
+  "tagforce-automation-platform": [{ after: "solution", Component: TagforceDiagram }],
+  "llm-copilot-integration": [{ after: "solution", Component: LlmCopilotsDiagram }],
+  "wcag-accessibility-at-scale": [{ after: "solution", Component: WcagDiagram }],
+  "enterprise-lms-administration": [{ after: "solution", Component: LmsDiagram }],
+  "rise-course-builder": [
+    { after: "results", Component: RiseRoiDiagram },
+    { after: "results", Component: RiseTimeSplitDiagram },
+  ],
+  "content-studio": [
+    { after: "challenge", Component: ContentStudioWorkflowDiagram },
+    { after: "solution", Component: GuidedCreationDiagram },
+    { after: "solution", Component: DesignCoachDiagram },
+  ],
+  "thrive-pilot-review": [{ after: "approach", Component: ThriveFindingsDiagram }],
 };
 
 export function generateStaticParams() {
@@ -57,12 +77,28 @@ export default async function CaseStudyPage({
   const cs = getCaseStudyBySlug(slug);
   if (!cs) notFound();
 
-  const Diagram = DIAGRAM_MAP[cs.slug];
+  const diagrams = DIAGRAMS[cs.slug] ?? [];
 
-  const sections = [
-    { heading: "The Challenge", content: cs.challenge },
-    { heading: "The Approach", content: cs.approach },
-    { heading: "The Solution", content: cs.solution },
+  /** Diagrams, then videos, that follow a given section. */
+  const extrasAfter = (section: CaseStudySection) => (
+    <>
+      {diagrams
+        .filter((d) => d.after === section)
+        .map(({ Component }, i) => (
+          <Component key={`d-${i}`} />
+        ))}
+      {(cs.videos ?? [])
+        .filter((v) => v.after === section)
+        .map((v) => (
+          <CaseStudyVideo key={v.src} video={v} />
+        ))}
+    </>
+  );
+
+  const sections: { key: CaseStudySection; heading: string; content: string }[] = [
+    { key: "challenge", heading: "The Challenge", content: cs.challenge },
+    { key: "approach", heading: "The Approach", content: cs.approach },
+    { key: "solution", heading: "The Solution", content: cs.solution },
   ];
 
   return (
@@ -125,8 +161,7 @@ export default async function CaseStudyPage({
                 <p className="mt-4 text-[17px] leading-[1.8] text-ink-light">
                   {s.content}
                 </p>
-                {/* Diagram after "The Solution" section */}
-                {i === 2 && Diagram && <Diagram />}
+                {extrasAfter(s.key)}
               </div>
             </Reveal>
           ))}
@@ -149,6 +184,7 @@ export default async function CaseStudyPage({
               <p className="mt-8 text-[17px] leading-[1.8] text-ink-light">
                 {cs.results.narrative}
               </p>
+              {extrasAfter("results")}
             </div>
           </Reveal>
 

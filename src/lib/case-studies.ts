@@ -5,12 +5,18 @@ import { xapiAnalytics } from "@/content/case-studies/xapi-analytics";
 import { lmsAdministration } from "@/content/case-studies/lms-administration";
 import { riseCourseBuilder } from "@/content/case-studies/rise-course-builder";
 import { storylinePipeline } from "@/content/case-studies/storyline-pipeline";
+import { contentStudio } from "@/content/case-studies/content-studio";
+import { thrivePilotReview } from "@/content/case-studies/thrive-pilot-review";
+import { aiAdoptionExplainers } from "@/content/case-studies/ai-adoption-explainers";
 import type { CaseStudy } from "@/content/case-studies/types";
 
 const caseStudies: CaseStudy[] = [
   llmCopilots,
   tagforce,
   riseCourseBuilder,
+  contentStudio,
+  thrivePilotReview,
+  aiAdoptionExplainers,
   storylinePipeline,
   wcagCompliance,
   xapiAnalytics,

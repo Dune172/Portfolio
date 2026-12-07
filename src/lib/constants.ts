@@ -13,6 +13,7 @@ export const SITE = {
 export const NAV_ITEMS = [
   { label: "About", href: "/about" },
   { label: "Experience", href: "/experience" },
+  { label: "Approach", href: "/approach" },
   { label: "Projects", href: "/projects" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -123,7 +124,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
         href: "/experience/tagforce-automation-platform",
       },
       {
-        text: "Built Rise Course Builder, a Chrome extension that builds Articulate Rise 360 lessons straight from the team\u2019s Word storyboards. No AI rewriting: a word-by-word check proves nothing was dropped, and a report compares every saved block with its source.",
+        text: "Built Rise Course Builder, a Chrome extension that builds Articulate Rise 360 lessons straight from the team\u2019s Word storyboards. No AI rewriting: a word-by-word check proves nothing was dropped, and a report compares every saved block with its source. In its first month it built 55 courses and saved $8,958 and 224 developer hours.",
         href: "/experience/rise-course-builder",
       },
       {
@@ -133,6 +134,18 @@ export const EXPERIENCE: ExperienceEntry[] = [
       {
         text: "Led enterprise AI integration strategy: embedded custom LLM copilots in Design (45% gain), QA (60% gain), and Data (30% gain) teams, as reported by each team\u2019s project and product managers. Trained 60\u201380 people and drove change adoption and stakeholder alignment across all three.",
         href: "/experience/llm-copilot-integration",
+      },
+      {
+        text: "Designed Content Studio, an AI course-creation workflow with a guided intake and two AI coaches that review drafts against learning-design principles and the brand. A person confirms every step. Now being built.",
+        href: "/experience/content-studio",
+      },
+      {
+        text: "Reviewed the pilot of Thrive, an AI-skills course, and built the proof of concept that moved the course inside the AI tool itself. It became Thrive 2.0.",
+        href: "/experience/thrive-pilot-review",
+      },
+      {
+        text: "Made four silent, diagram-led explainer videos on using AI responsibly at work: approved tools, how roles change, raising concerns and human accountability.",
+        href: "/experience/ai-adoption-explainers",
       },
       "Worked on the rules that guide AI-assisted assessment generation.",
       {
