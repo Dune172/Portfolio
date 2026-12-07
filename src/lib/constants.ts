@@ -179,7 +179,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     ],
   },
   {
-    role: "Financial Analyst & Operations",
+    role: "Accountant",
     company: "The VOID",
     location: "Lindon, Utah",
     period: "2016 \u2013 2019",
