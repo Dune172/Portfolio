@@ -14,13 +14,16 @@ const CONTROLS = [
   ["Move", "W A S D"],
   ["Jump, and jump again in the air with some builds", "Space"],
   ["Dash, on the ground or in the air", "Shift"],
-  ["Basic attack", "Left mouse button"],
-  ["Block", "Right mouse button"],
-  ["Skills", "1 to 4"],
-  ["Fusion power", "5"],
+  ["Look around", "Hold left mouse"],
+  ["Turn your hero", "Hold right mouse"],
+  ["Zoom", "Mouse wheel"],
+  ["Choose a target", "Click a hero, or Tab for the next enemy"],
+  ["Basic attack", "Q, or right click an enemy"],
+  ["Block", "Hold E"],
+  ["Skills", "Number keys"],
+  ["Fusion power", "The number after your last skill"],
   ["Break free of control", "C"],
-  ["Next enemy target", "Tab"],
-  ["Menu, and your mouse back", "Esc"],
+  ["Menu", "Esc"],
 ];
 
 export default function ThreeBannersPage() {
