@@ -5,6 +5,14 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { getFeaturedCaseStudies } from "@/lib/case-studies";
+import { HomeJsonLd } from "@/components/seo/JsonLd";
+import {
+  HOME_INTRO,
+  HOME_METRICS,
+  SIDE_PROJECTS,
+  type SideProjectId,
+} from "@/content/home";
+import { pageMetadata } from "@/content/pages";
 import { Headshot } from "@/components/home/Headshot";
 import { CompanyLogo } from "@/components/home/CompanyLogo";
 import {
@@ -18,10 +26,12 @@ import {
   SummitPercussionLogo,
 } from "@/components/home/logos";
 
-export const metadata: Metadata = {
-  title: "Andrew Swan — AI Enablement & Learning Operations",
-  description:
-    "I make AI and automation work inside real teams: workflow mapping, custom tooling and LLM copilots, and the training that makes adoption stick. 60% faster course production and $200K+ in annual savings at Colibri Group.",
+export const metadata: Metadata = pageMetadata("home");
+
+const SIDE_PROJECT_LOGOS: Record<SideProjectId, React.ComponentType> = {
+  "merit-games": MeritGamesLogo,
+  "summit-percussion": SummitPercussionLogo,
+  "d2r-randomizer": D2RRandomizerLogo,
 };
 
 export default function HomePage() {
@@ -29,6 +39,8 @@ export default function HomePage() {
 
   return (
     <>
+      <HomeJsonLd />
+
       {/* Hero */}
       <section className="relative overflow-hidden bg-charcoal grain">
         <div className="mx-auto max-w-6xl px-6 pt-12 pb-20 sm:pt-14 sm:pb-20 lg:pt-[75px] lg:pb-[107px]">
@@ -48,11 +60,7 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="animate-fade-up delay-2 mt-6 max-w-xl text-base leading-relaxed text-stone-400">
-                Workflow mapping, automation, and the learning that makes it
-                stick. I find the mechanical work in a team&rsquo;s process,
-                build the tools that take it over, and design the rollout so
-                people keep using them &mdash; from LLM copilots across three
-                teams to a production platform that cut course build time 60%.
+                {HOME_INTRO}
               </p>
               <div className="animate-fade-up delay-3 mt-10 flex flex-wrap gap-4">
                 <Button
@@ -83,11 +91,7 @@ export default function HomePage() {
           <div className="animate-fade-up delay-4 mt-16 lg:mt-20">
             <div className="h-px w-full bg-gradient-to-r from-transparent via-stone-700 to-transparent" />
             <dl className="mt-8 grid grid-cols-3 gap-6 sm:gap-10">
-              {[
-                { value: "60%", label: "Faster course production" },
-                { value: "$200K+", label: "Annual savings delivered" },
-                { value: "3", label: "Team AI copilot rollouts" },
-              ].map((metric) => (
+              {HOME_METRICS.map((metric) => (
                 <div key={metric.label}>
                   <dt className="sr-only">{metric.label}</dt>
                   <dd>
@@ -220,26 +224,8 @@ export default function HomePage() {
         </Reveal>
 
         <div className="grid gap-8 md:grid-cols-3">
-          {[
-            {
-              name: "Merit Games",
-              Logo: MeritGamesLogo,
-              copy: "Designing the systems and player-facing rules for a tabletop studio — the same product instincts, applied to cardboard and dice.",
-              href: "https://linktr.ee/meritgames",
-            },
-            {
-              name: "Summit Percussion Scholarship",
-              Logo: SummitPercussionLogo,
-              copy: "A 501(c)(3) I founded, fund, and run — helping Nebo School District percussionists pay their DCI tuition.",
-              href: "https://nebopercussion.com/summit-percussion-scholarship/",
-            },
-            {
-              name: "D2R Randomizer",
-              Logo: D2RRandomizerLogo,
-              copy: "A from-scratch randomizer and modding toolkit for Diablo II: Resurrected — a reverse-engineering and tooling project I ship for fun.",
-              href: "https://d2rrandomizer.com",
-            },
-          ].map(({ name, Logo, copy, href }, i) => {
+          {SIDE_PROJECTS.map(({ id, name, copy, href }, i) => {
+            const Logo = SIDE_PROJECT_LOGOS[id];
             const LogoSlot = (
               <div className="flex h-[62px] items-center opacity-90">
                 <Logo />

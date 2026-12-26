@@ -3,19 +3,19 @@ import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
+import { BlogJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/content/pages";
 import { formatPostDate, getAllPosts, readingMinutes } from "@/lib/blog";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Writing on AI enablement, process automation, and learning operations: how to make AI and automation work inside real teams, with the tooling and training that make it stick.",
-};
+export const metadata: Metadata = pageMetadata("blog");
 
 export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
     <>
+      <BlogJsonLd posts={posts} />
+
       <section className="bg-charcoal grain overflow-hidden">
         <div className="mx-auto max-w-5xl px-6 py-20">
           <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-stone-500">

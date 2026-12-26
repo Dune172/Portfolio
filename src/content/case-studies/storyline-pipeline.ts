@@ -27,4 +27,5 @@ export const storylinePipeline: CaseStudy = {
   },
   relatedPosts: ["structure-never-wording-automating-learning-content", "automating-storyline-360-with-python"],
   publishedAt: "2026-11-12",
+  updatedAt: "2026-12-07",
 };

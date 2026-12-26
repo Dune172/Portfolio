@@ -27,4 +27,5 @@ export const tagforce: CaseStudy = {
   },
   relatedPosts: ["why-learning-teams-need-automation", "structure-never-wording-automating-learning-content"],
   publishedAt: "2024-01-15",
+  updatedAt: "2026-12-07",
 };

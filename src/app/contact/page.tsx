@@ -2,13 +2,10 @@ import type { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMetadata } from "@/content/pages";
 import { SITE } from "@/lib/constants";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Connect with Andrew Swan about learning architecture, AI integration, or collaboration opportunities.",
-};
+export const metadata: Metadata = pageMetadata("contact");
 
 export default function ContactPage() {
   return (
