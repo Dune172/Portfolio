@@ -48,7 +48,7 @@ export default function ThreeBannersPage() {
           </a>
           <p className="mt-4 text-sm text-stone-400">
             Needs a computer with a mouse and keyboard. The first load is about
-            10 MB.
+            15 MB.
           </p>
         </div>
       </section>
@@ -78,6 +78,15 @@ export default function ThreeBannersPage() {
               Choose Low under Graphics in the game&rsquo;s settings, and make
               sure hardware acceleration is on in your browser. Progress is
               kept in this browser only.
+            </p>
+            <h2 className="mt-10 text-2xl font-semibold text-ink">Credits</h2>
+            <p className="mt-6 text-[15px] leading-relaxed text-ink-light">
+              Art adapted from free packs by Kay Lousberg (KayKit) and
+              Quaternius. Lettering: Philosopher, under the{" "}
+              <a href="/threebanners/font-license.txt" className="underline">
+                SIL Open Font License
+              </a>
+              .
             </p>
           </div>
         </div>
