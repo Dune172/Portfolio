@@ -3,6 +3,7 @@ import { Outfit, Fraunces } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PersonJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
+import { WebMcpTools } from "@/components/agents/WebMcpTools";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 
@@ -113,6 +114,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <WebMcpTools />
       </body>
     </html>
   );

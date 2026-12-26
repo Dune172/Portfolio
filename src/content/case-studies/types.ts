@@ -42,4 +42,6 @@ export interface CaseStudy {
   /** Blog post slugs to link from this page once they are published. */
   relatedPosts?: string[];
   publishedAt: string;
+  /** Set when the text changes after publishing; feeds the sitemap and structured data. */
+  updatedAt?: string;
 }

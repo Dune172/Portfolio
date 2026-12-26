@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { InlineText } from "@/components/blog/PostBody";
 import { LeadershipDetail } from "@/components/leadership/Leadership";
+import { ABOUT } from "@/content/about";
 import { LEADERSHIP_INTRO } from "@/content/leadership";
+import { pageMetadata } from "@/content/pages";
 import { EDUCATION } from "@/lib/constants";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "How accounting, instructional design and a habit of building tools add up to AI enablement: mapping how teams work, automating the mechanical parts, and training people so the change sticks.",
-};
+export const metadata: Metadata = pageMetadata("about");
+
+const LINK_CLASS = "font-semibold text-cobalt underline-offset-4 hover:underline";
 
 export default function AboutPage() {
   return (
@@ -41,32 +41,13 @@ export default function AboutPage() {
             <h2 className="text-2xl font-semibold text-ink">What I do now</h2>
           </Reveal>
 
-          <Reveal>
-            <p>
-              At Colibri Group I build the tools and the training that help
-              teams adopt AI and automation. I built TAGFORCE, an automation
-              platform that cut course production time by 60% and saves over
-              $200K a year. I led the rollout of LLM copilots to three teams,
-              where managers reported 30&ndash;60% efficiency gains. I built
-              Rise Course Builder, which saved $8,958 in its first month, and
-              made WCAG 2.1 AAA criteria part of the design process across 45+
-              courses.
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <p>
-              Two rules run through all of it. Automation can change a
-              course&rsquo;s structure, never its wording, and a check proves
-              it. AI drafts and advises, and a person decides.{" "}
-              <Link
-                href="/approach"
-                className="font-semibold text-cobalt underline-offset-4 hover:underline"
-              >
-                How I design learning &rarr;
-              </Link>
-            </p>
-          </Reveal>
+          {ABOUT.now.map((text) => (
+            <Reveal key={text}>
+              <p>
+                <InlineText text={text} linkClassName={LINK_CLASS} />
+              </p>
+            </Reveal>
+          ))}
 
           <hr className="rule my-10" />
 
@@ -75,13 +56,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal>
-            <p>
-              I started as an accountant at The VOID, which gave me an
-              instinct for systems and ROI. An M.Ed. in Instructional Design
-              and an LMS role at Ameritech College came next. At Colibri I
-              combine the two: designing how people learn, and building the
-              systems that deliver it.
-            </p>
+            <p>{ABOUT.path}</p>
           </Reveal>
 
           <hr className="rule my-10" />
@@ -102,15 +77,7 @@ export default function AboutPage() {
 
           <Reveal>
             <p>
-              On my own time I build software, from an AI writing coach to a live
-              game randomizer (see{" "}
-              <Link
-                href="/projects"
-                className="font-semibold text-cobalt underline-offset-4 hover:underline"
-              >
-                Projects
-              </Link>
-              ). I&rsquo;m bilingual in English and Danish.
+              <InlineText text={ABOUT.offHours} linkClassName={LINK_CLASS} />
             </p>
           </Reveal>
         </article>

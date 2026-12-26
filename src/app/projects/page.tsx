@@ -4,16 +4,12 @@ import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, ProjectsJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/content/pages";
 import { PROJECTS } from "@/content/projects";
 import { getPostsBySlugs } from "@/lib/blog";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description:
-    "Software I design and build outside my day job: an AI writing coach with a confidentiality gate, a seeded Diablo II randomizer, tournament software built from a rulebook, and a marching band drill editor.",
-  alternates: { canonical: "/projects" },
-};
+export const metadata: Metadata = pageMetadata("projects");
 
 export default function ProjectsPage() {
   return (
@@ -24,6 +20,8 @@ export default function ProjectsPage() {
           { name: "Projects", href: "/projects" },
         ]}
       />
+
+      <ProjectsJsonLd />
 
       <section className="bg-charcoal grain overflow-hidden">
         <div className="mx-auto max-w-5xl px-6 py-20">

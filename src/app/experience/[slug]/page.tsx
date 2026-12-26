@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { getAllCaseStudies, getCaseStudyBySlug } from "@/lib/case-studies";
+import { pageAlternates } from "@/content/pages";
 import { SITE } from "@/lib/constants";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import {
@@ -45,11 +46,13 @@ export async function generateMetadata({
   return {
     title: cs.title,
     description: cs.description,
+    alternates: pageAlternates(`/experience/${cs.slug}`),
     openGraph: {
       title: cs.title,
       description: cs.description,
       type: "article",
       publishedTime: cs.publishedAt,
+      modifiedTime: cs.updatedAt,
     },
   };
 }
@@ -100,6 +103,7 @@ export default async function CaseStudyPage({
         description={cs.description}
         url={`${SITE.url}/experience/${cs.slug}`}
         publishedAt={cs.publishedAt}
+        updatedAt={cs.updatedAt}
       />
 
       {/* Header */}

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { TERMS_UPDATED } from "@/content/terms";
 import { getAllCaseStudies } from "@/lib/case-studies";
 import { getAllPosts } from "@/lib/blog";
 import { SITE } from "@/lib/constants";
@@ -6,7 +7,7 @@ import { SITE } from "@/lib/constants";
 export default function sitemap(): MetadataRoute.Sitemap {
   const caseStudies = getAllCaseStudies().map((cs) => ({
     url: `${SITE.url}/experience/${cs.slug}`,
-    lastModified: new Date(cs.publishedAt),
+    lastModified: new Date(cs.updatedAt ?? cs.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
@@ -62,6 +63,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.5,
+    },
+    {
+      url: `${SITE.url}/terms`,
+      lastModified: new Date(TERMS_UPDATED),
+      changeFrequency: "yearly",
+      priority: 0.2,
     },
   ];
 }

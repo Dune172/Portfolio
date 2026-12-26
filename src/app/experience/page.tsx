@@ -3,14 +3,11 @@ import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMetadata } from "@/content/pages";
 import { EXPERIENCE, SKILLS } from "@/lib/constants";
 import { getAllCaseStudies } from "@/lib/case-studies";
 
-export const metadata: Metadata = {
-  title: "Experience & Skills",
-  description:
-    "Case studies, career timeline and skills: automation platforms, AI copilot rollouts and AI course design for learning teams.",
-};
+export const metadata: Metadata = pageMetadata("experience");
 
 export default function ExperiencePage() {
   const caseStudies = getAllCaseStudies();

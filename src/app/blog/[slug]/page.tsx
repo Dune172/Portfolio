@@ -12,6 +12,7 @@ import {
   getPostBySlug,
   readingMinutes,
 } from "@/lib/blog";
+import { pageAlternates } from "@/content/pages";
 import { SITE } from "@/lib/constants";
 
 // Scheduled posts are not generated until their date, and 404 until then.
@@ -33,7 +34,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
+    alternates: pageAlternates(`/blog/${post.slug}`),
     openGraph: {
       title: post.title,
       description: post.description,

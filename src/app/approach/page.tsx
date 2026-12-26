@@ -1,46 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { InlineText } from "@/components/blog/PostBody";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { APPROACH, FRAMEWORK_GROUPS } from "@/content/approach";
+import { pageMetadata } from "@/content/pages";
 
-export const metadata: Metadata = {
-  title: "How I Design Learning",
-  description:
-    "The learning-design frameworks I build with, grouped by the job each one does in a course, each with a rule for when it applies.",
-  alternates: { canonical: "/approach" },
-};
-
-const GROUPS: { name: string; job: string; frameworks: string }[] = [
-  {
-    name: "Objectives and structure",
-    job: "what learners will do, and in what order",
-    frameworks:
-      "Mager's three-part objectives, revised Bloom's taxonomy, Biggs's constructive alignment, Gagné's nine events, Merrill's first principles",
-  },
-  {
-    name: "Screen and load",
-    job: "the rules for a single screen",
-    frameworks: "Sweller's cognitive load theory, Mayer's multimedia principles, expertise reversal",
-  },
-  {
-    name: "Practice and durability",
-    job: "what makes learning stick",
-    frameworks:
-      "Retrieval practice, worked examples with fading, feedback that teaches (Hattie & Timperley), ICAP (Chi & Wylie)",
-  },
-  {
-    name: "Learner and transfer",
-    job: "why learners care, and whether it worked",
-    frameworks: "Moore's action mapping, self-determination theory, Thalheimer's LTEM",
-  },
-  {
-    name: "Floor and guardrails",
-    job: "the minimum every course clears",
-    frameworks: "WCAG 2.2, UDL and plain language; no learning styles and no learning pyramid",
-  },
-];
+export const metadata: Metadata = pageMetadata("approach");
 
 export default function ApproachPage() {
   return (
@@ -62,9 +29,7 @@ export default function ApproachPage() {
             <span className="italic text-stone-400">not a reading list.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-stone-400">
-            Every framework I use has a job in the course and a rule for when
-            it applies, so a designer can follow it and an AI tool can check
-            against it.
+            {APPROACH.intro}
           </p>
         </div>
       </section>
@@ -72,11 +37,9 @@ export default function ApproachPage() {
       <Section>
         <div className="mx-auto max-w-2xl space-y-14">
           <Reveal>
-            <h2 className="text-2xl font-semibold text-ink">The learning layer, with style on top</h2>
+            <h2 className="text-2xl font-semibold text-ink">{APPROACH.layers.heading}</h2>
             <p className="mt-4 text-[17px] leading-[1.8] text-ink-light">
-              How a course teaches is separate from how it looks and sounds. A
-              brand can change the voice and the visuals. It can&rsquo;t remove
-              the worked example.
+              {APPROACH.layers.text}
             </p>
             <figure
               className="mx-auto mt-8 max-w-md"
@@ -96,9 +59,9 @@ export default function ApproachPage() {
           </Reveal>
 
           <Reveal>
-            <h2 className="text-2xl font-semibold text-ink">Grouped by the job they do</h2>
+            <h2 className="text-2xl font-semibold text-ink">{APPROACH.groupsHeading}</h2>
             <dl className="mt-6 divide-y divide-border border-y border-border">
-              {GROUPS.map((g) => (
+              {FRAMEWORK_GROUPS.map((g) => (
                 <div key={g.name} className="py-4">
                   <dt className="font-semibold text-ink">
                     {g.name}
@@ -111,24 +74,17 @@ export default function ApproachPage() {
           </Reveal>
 
           <Reveal>
-            <h2 className="text-2xl font-semibold text-ink">Backward design, one to one</h2>
+            <h2 className="text-2xl font-semibold text-ink">{APPROACH.backward.heading}</h2>
             <p className="mt-4 text-[17px] leading-[1.8] text-ink-light">
-              A course objective fans out into lesson objectives. Each lesson
-              objective gets the assessment questions that prove it, and the
-              content is written for those questions, not the other way around.
+              {APPROACH.backward.text}
             </p>
           </Reveal>
 
           <Reveal>
             <div className="border-l-2 border-cobalt bg-cobalt-light p-6">
-              <h2 className="text-xl font-semibold text-ink">Where this shows up</h2>
+              <h2 className="text-xl font-semibold text-ink">{APPROACH.inUse.heading}</h2>
               <p className="mt-3 text-[16px] leading-relaxed text-ink-light">
-                These rules are what the AI coaches in{" "}
-                <Link href="/experience/content-studio" className="text-cobalt underline underline-offset-4 hover:text-ink">
-                  Content Studio
-                </Link>{" "}
-                check a draft against, so every suggestion can name the
-                principle behind it.
+                <InlineText text={APPROACH.inUse.text} />
               </p>
             </div>
           </Reveal>

@@ -27,4 +27,5 @@ export const llmCopilots: CaseStudy = {
   },
   relatedPosts: ["measuring-ai-adoption-manager-reported-gains", "ai-adoption-is-a-design-problem", "confidentiality-gate-for-ai-drafts"],
   publishedAt: "2024-03-10",
+  updatedAt: "2026-12-07",
 };

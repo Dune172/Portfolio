@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

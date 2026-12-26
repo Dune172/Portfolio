@@ -11,7 +11,9 @@ import { Reveal } from "@/components/ui/Reveal";
  * Inline: `code` and [text](href). Internal hrefs (starting with /) use Link.
  */
 
-function inline(text: string): ReactNode[] {
+const LINK_CLASS = "text-cobalt underline underline-offset-4 hover:text-ink";
+
+function inline(text: string, linkClassName = LINK_CLASS): ReactNode[] {
   const out: ReactNode[] = [];
   const re = /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
@@ -32,7 +34,7 @@ function inline(text: string): ReactNode[] {
       const [label, href] = [m[2], m[3]];
       out.push(
         href.startsWith("/") ? (
-          <Link key={key++} href={href} className="text-cobalt underline underline-offset-4 hover:text-ink">
+          <Link key={key++} href={href} className={linkClassName}>
             {label}
           </Link>
         ) : (
@@ -41,7 +43,7 @@ function inline(text: string): ReactNode[] {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-cobalt underline underline-offset-4 hover:text-ink"
+            className={linkClassName}
           >
             {label}
           </a>
@@ -52,6 +54,11 @@ function inline(text: string): ReactNode[] {
   }
   if (last < text.length) out.push(text.slice(last));
   return out;
+}
+
+/** A run of text with the same inline `code` and [text](href) syntax as a post. */
+export function InlineText({ text, linkClassName }: { text: string; linkClassName?: string }) {
+  return <>{inline(text, linkClassName)}</>;
 }
 
 function Block({ block }: { block: string }) {

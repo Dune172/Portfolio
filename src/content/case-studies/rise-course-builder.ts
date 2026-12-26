@@ -40,4 +40,5 @@ export const riseCourseBuilder: CaseStudy = {
   ],
   relatedPosts: ["structure-never-wording-automating-learning-content", "rise-360-from-word-storyboards"],
   publishedAt: "2026-11-12",
+  updatedAt: "2026-12-07",
 };

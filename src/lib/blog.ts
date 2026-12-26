@@ -46,9 +46,16 @@ export function isPublished(post: BlogPost, today = todayInDenver()): boolean {
   return post.publishedAt <= today;
 }
 
+/**
+ * The day this build was made (see SITE_BUILT_AT in next.config.ts). Routes that
+ * run per request, like /mcp, must not list a post before its page is built.
+ */
+const buildDay = () =>
+  todayInDenver(process.env.SITE_BUILT_AT ? new Date(process.env.SITE_BUILT_AT) : undefined);
+
 /** Published posts, newest first. */
 export function getAllPosts(): BlogPost[] {
-  const today = todayInDenver();
+  const today = buildDay();
   return allPosts
     .filter((p) => isPublished(p, today))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
