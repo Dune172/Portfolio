@@ -11,16 +11,16 @@ export const metadata: Metadata = {
 };
 
 const CONTROLS = [
-  ["Move", "W A S D"],
+  ["Move forward and back", "W and S"],
   ["Jump, and jump again in the air with some builds", "Space"],
   ["Dash, on the ground or in the air", "Shift"],
   ["Look around", "Hold left mouse"],
-  ["Turn your hero", "Hold right mouse"],
+  ["Turn", "A and D, or hold right mouse"],
+  ["Strafe", "Q and E"],
   ["Zoom", "Mouse wheel"],
   ["Choose a target", "Click a hero, or Tab for the next enemy"],
-  ["Basic attack", "Q, or right click an enemy"],
-  ["Block", "Hold E"],
-  ["Skills", "Number keys"],
+  ["Auto attack, on or off", "1, or right click an enemy to start"],
+  ["Skills", "Number keys, from 2"],
   ["Fusion power", "The number after your last skill"],
   ["Break free of control", "C"],
   ["Menu", "Esc"],
