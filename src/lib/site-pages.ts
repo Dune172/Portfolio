@@ -175,7 +175,6 @@ export function getSitePages(): SitePage[] {
         `Email: ${link(SITE.email, `mailto:${SITE.email}`)}`,
         `LinkedIn: ${SITE.linkedin}`,
         `Location: ${SITE.location}`,
-        `Contact form: ${link(`${SITE.url}/contact`, "/contact")}`,
       ]),
     ),
     fixedPage(
