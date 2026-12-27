@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 export const metadata: Metadata = {
   title: "Three Banners",
   description:
-    "Playtest Three Banners, a fast, movement-focused arena battler, in your browser.",
+    "Playtest Three Banners, an arena battler with MMO combat, in your browser.",
   alternates: { canonical: "/threebanners" },
   // A playtest for people who were given the link, not part of the portfolio yet.
   robots: { index: false, follow: false },
@@ -20,7 +20,7 @@ const CONTROLS = [
   ["Zoom", "Mouse wheel"],
   ["Choose a target", "Click a hero, or Tab for the next enemy"],
   ["Auto attack, on or off", "1, or right click an enemy to start"],
-  ["Skills", "Number keys, from 2"],
+  ["Skills", "Number keys, from 2. Point at one to read it"],
   ["Fusion power", "The number after your last skill"],
   ["Break free of control", "C"],
   ["Menu", "Esc"],
@@ -38,9 +38,9 @@ export default function ThreeBannersPage() {
             Three Banners
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-400">
-            A fast arena battler for two or three teams of three. Combine two
-            sources of power, pick your skills, then dash, blink and leap
-            through short rounds against bots.
+            An arena battler for two or three teams of three, with the combat of
+            an MMO. Combine two sources of power, pick your skills, then cast,
+            kick, dash and blink through short rounds against bots.
           </p>
           {/* A plain link: the game is a page of its own, outside the site's router. */}
           <a
