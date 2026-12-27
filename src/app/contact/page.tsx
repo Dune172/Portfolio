@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
-import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/content/pages";
 import { SITE } from "@/lib/constants";
@@ -29,7 +28,6 @@ export default function ContactPage() {
 
       <Section>
         <div className="mx-auto max-w-xl">
-          {/* Direct links */}
           <Reveal>
             <div className="grid gap-6 sm:grid-cols-2">
               <a
@@ -60,74 +58,6 @@ export default function ContactPage() {
             </div>
           </Reveal>
 
-          <hr className="rule my-12" />
-
-          {/* Contact Form */}
-          <Reveal>
-            <div>
-              <h2 className="text-2xl font-semibold text-ink">
-                Send a Message
-              </h2>
-              <form
-                action="https://formspree.io/andrewmswan@gmail.com"
-                method="POST"
-                className="mt-8 space-y-8"
-              >
-                <div className="input-focus-line">
-                  <label
-                    htmlFor="name"
-                    className="block text-xs font-semibold uppercase tracking-[0.15em] text-ink"
-                  >
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    className="mt-2 block w-full border-b-2 border-stone-200 bg-transparent px-0 py-3 text-base text-ink placeholder:text-stone-400 focus:border-transparent focus:outline-none transition-colors"
-                    placeholder="Your name"
-                  />
-                </div>
-
-                <div className="input-focus-line">
-                  <label
-                    htmlFor="email"
-                    className="block text-xs font-semibold uppercase tracking-[0.15em] text-ink"
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    className="mt-2 block w-full border-b-2 border-stone-200 bg-transparent px-0 py-3 text-base text-ink placeholder:text-stone-400 focus:border-transparent focus:outline-none transition-colors"
-                    placeholder="you@example.com"
-                  />
-                </div>
-
-                <div className="input-focus-line">
-                  <label
-                    htmlFor="message"
-                    className="block text-xs font-semibold uppercase tracking-[0.15em] text-ink"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    className="mt-2 block w-full resize-none border-b-2 border-stone-200 bg-transparent px-0 py-3 text-base text-ink placeholder:text-stone-400 focus:border-transparent focus:outline-none transition-colors"
-                    placeholder="Tell me about your project or opportunity..."
-                  />
-                </div>
-
-                <Button type="submit">Send Message</Button>
-              </form>
-            </div>
-          </Reveal>
         </div>
       </Section>
     </>
